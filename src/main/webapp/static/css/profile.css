@@ -1,0 +1,269 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8fbff;
+    margin: 0;
+    color: #1f2937;
+    font-size: 17px;
+}
+
+.profile-container {
+    max-width: 1040px;
+    margin: 42px auto;
+    background: #ffffff;
+    border-radius: 18px;
+    border: 1px solid #e3ebf8;
+    padding: 36px;
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+}
+
+/* ── Page header: title left, Create Project button right ── */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.photo-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    clip: rect(0 0 0 0);
+    overflow: hidden;
+}
+
+.file-select-button {
+    width: auto;
+    padding: 10px 18px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+/* ── Profile header with avatar ── */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 20px;
+    border: 1px solid #e1eaf8;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    background: #f7faff;
+}
+
+/* Avatar wrapper — relative so the edit badge sits on top */
+.avatar-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.avatar {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    border: 2px solid #dbeafe;
+    object-fit: cover;
+    background: #dbeafe;
+    display: block;
+}
+
+/* Small edit badge shown only in edit mode */
+.avatar-edit-badge {
+    display: inline-flex;
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    background: #2563eb;
+    color: #fff;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 0.7rem;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    border: 0;
+    cursor: pointer;
+}
+
+.header-text .name {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.header-text .meta {
+    margin: 6px 0 0;
+    color: #4b5563;
+    font-size: 0.98rem;
+}
+
+/* ── Form grid ── */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+}
+
+.row {
+    margin-bottom: 18px;
+}
+
+label {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+/* Username uniqueness note */
+.label-with-note {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.label-with-note label {
+    margin-bottom: 0;
+}
+
+.field-note {
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: #6b7280;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.readonly {
+    background-color: #f8fafc;
+    color: #475569;
+}
+
+.hint {
+    color: #64748b;
+    font-size: 0.92rem;
+    margin-top: 6px;
+}
+
+/* ── Password section divider ── */
+.section-divider {
+    border: none;
+    border-top: 1px solid #e5e7eb;
+    margin: 6px 0 18px;
+}
+
+.section-label {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #334155;
+    margin: 0 0 12px;
+}
+
+/* ── Feedback messages ── */
+.success {
+    color: #0f766e;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.error {
+    color: #b00020;
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+}
+
+/* ── Uniform action buttons ──
+   All buttons share the same fixed width so they line up perfectly. ── */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+button[type="submit"],
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: #2563eb;
+    color: #ffffff;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 0;
+    width: 180px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    white-space: nowrap;
+}
+
+button[type="submit"]:hover,
+.button:hover {
+    background: #1d4ed8;
+}
+
+.button.secondary {
+    background: #e2e8f0;
+    color: #1f2937;
+}
+
+.button.secondary:hover {
+    background: #cbd5e1;
+}
+
+ul {
+    margin-top: 6px;
+    margin-bottom: 0;
+}
+
+@media (max-width: 820px) {
+    .profile-container {
+        margin: 20px;
+        padding: 22px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

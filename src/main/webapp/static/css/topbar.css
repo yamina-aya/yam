@@ -1,0 +1,108 @@
+.app-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.2rem;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.topbar-brand {
+    min-width: 0;
+}
+
+.brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+}
+
+.brand-logo {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.brand-name {
+    color: #111827;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.topbar-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+}
+
+.topbar-nav a {
+    text-decoration: none;
+    color: #374151;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.topbar-nav a:hover,
+.topbar-nav a:focus-visible {
+    color: #2563eb;
+}
+
+.topbar-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.topbar-logout-form {
+    margin: 0;
+}
+
+.topbar-button {
+    border: 1px solid #2563eb;
+    background: #2563eb;
+    color: #ffffff;
+    border-radius: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.topbar-button.secondary {
+    background: #ffffff;
+    color: #1f2937;
+    border-color: #d1d5db;
+}
+
+@media (max-width: 900px) {
+    .app-topbar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .topbar-brand,
+    .topbar-actions {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .topbar-nav {
+        justify-content: center;
+    }
+}

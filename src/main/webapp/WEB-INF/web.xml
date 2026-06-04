@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>CrowdFundingV4</display-name>
+
+    <context-param>
+        <param-name>exchangeRateApiBaseUrl</param-name>
+        <param-value>https://v6.exchangerate-api.com/v6/</param-value>
+    </context-param>
+    <context-param>
+        <param-name>exchangeRateApiKey</param-name>
+        <param-value></param-value>
+    </context-param>
+    <context-param>
+        <param-name>adminChainRpcUrl</param-name>
+        <param-value></param-value>
+    </context-param>
+    <context-param>
+        <param-name>adminChainContractAddress</param-name>
+        <param-value></param-value>
+    </context-param>
+    <context-param>
+        <param-name>adminChainPrivateKey</param-name>
+        <param-value></param-value>
+    </context-param>
+
+    <session-config>
+        <session-timeout>15</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+            <secure>true</secure>
+        </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>com.yaminaaya.crowdfunding.servlet.LoginServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>com.yaminaaya.crowdfunding.servlet.LogoutServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>RegisterServlet</servlet-name>
+        <servlet-class>com.yaminaaya.crowdfunding.servlet.RegisterServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>RegisterServlet</servlet-name>
+        <url-pattern>/register</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ProfileServlet</servlet-name>
+        <servlet-class>com.yaminaaya.crowdfunding.servlet.ProfileServlet</servlet-class>
+        <init-param>
+            <param-name>profileUploadsDir</param-name>
+            <param-value>/uploads/profile</param-value>
+        </init-param>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ProfileServlet</servlet-name>
+        <url-pattern>/profile</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ProjectCreateServlet</servlet-name>
+        <servlet-class>com.yaminaaya.crowdfunding.servlet.ProjectCreateServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ProjectCreateServlet</servlet-name>
+        <url-pattern>/project/create</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ProjectEditServlet</servlet-name>
+        <servlet-class>com.yaminaaya.crowdfunding.servlet.ProjectEditServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ProjectEditServlet</servlet-name>
+        <url-pattern>/project/edit</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ProjectDashboardServlet</servlet-name>
+        <servlet-class>com.yaminaaya.crowdfunding.servlet.ProjectDashboardServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ProjectDashboardServlet</servlet-name>
+        <url-pattern>/project/dashboard</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ExchangeRateServlet</servlet-name>
+        <servlet-class>com.yaminaaya.crowdfunding.servlet.ExchangeRateServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ExchangeRateServlet</servlet-name>
+        <url-pattern>/api/exchange-rate</url-pattern>
+    </servlet-mapping>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <servlet-mapping>
+    <servlet-name>ExchangeRateServlet</servlet-name>
+    <url-pattern>/exchange</url-pattern>
+</servlet-mapping>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <servlet>
+        <servlet-name>OwnerProjectDetailsServlet</servlet-name>
+        <servlet-class>com.yaminaaya.crowdfunding.servlet.OwnerProjectDetailsServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>OwnerProjectDetailsServlet</servlet-name>
+        <url-pattern>/project/details</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>MyProjectsServlet</servlet-name>
+        <servlet-class>com.yaminaaya.crowdfunding.servlet.MyProjectsServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>MyProjectsServlet</servlet-name>
+        <url-pattern>/project/mine</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ReclamationServlet</servlet-name>
+        <servlet-class>com.yaminaaya.crowdfunding.servlet.ReclamationServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ReclamationServlet</servlet-name>
+        <url-pattern>/reclamation</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>SponsorProjectDashboardServlet</servlet-name>
+        <servlet-class>com.yaminaaya.crowdfunding.servlet.SponsorProjectDashboardServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>SponsorProjectDashboardServlet</servlet-name>
+        <url-pattern>/sponsor/dashboard</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>SponsorProjectDetailsServlet</servlet-name>
+        <servlet-class>com.yaminaaya.crowdfunding.servlet.SponsorProjectDetailsServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>SponsorProjectDetailsServlet</servlet-name>
+        <url-pattern>/sponsor/project/details</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>MySponsoredProjectsServlet</servlet-name>
+        <servlet-class>com.yaminaaya.crowdfunding.servlet.MySponsoredProjectsServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>MySponsoredProjectsServlet</servlet-name>
+        <url-pattern>/sponsor/mine</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>OwnerMyRequestsServlet</servlet-name>
+        <servlet-class>com.yaminaaya.crowdfunding.servlet.OwnerMyRequestsServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>OwnerMyRequestsServlet</servlet-name>
+        <url-pattern>/owner/requests</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AdminUsersServlet</servlet-name>
+        <servlet-class>com.yaminaaya.crowdfunding.servlet.AdminUsersServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>AdminUsersServlet</servlet-name>
+        <url-pattern>/admin/users</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AdminSponsorshipsServlet</servlet-name>
+        <servlet-class>com.yaminaaya.crowdfunding.servlet.AdminSponsorshipsServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>AdminSponsorshipsServlet</servlet-name>
+        <url-pattern>/admin/sponsorships</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AdminProjectsServlet</servlet-name>
+        <servlet-class>com.yaminaaya.crowdfunding.servlet.AdminProjectsServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>AdminProjectsServlet</servlet-name>
+        <url-pattern>/admin/projects</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AdminReclamationsServlet</servlet-name>
+        <servlet-class>com.yaminaaya.crowdfunding.servlet.AdminReclamationsServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>AdminReclamationsServlet</servlet-name>
+        <url-pattern>/admin/reclamations</url-pattern>
+    </servlet-mapping>
+
+    <filter>
+        <filter-name>SecurityHeadersFilter</filter-name>
+        <filter-class>com.yaminaaya.crowdfunding.filter.SecurityHeadersFilter</filter-class>
+    </filter>
+
+    <filter-mapping>
+        <filter-name>SecurityHeadersFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <welcome-file-list>
+        <welcome-file>login</welcome-file>
+    </welcome-file-list>
+</web-app>

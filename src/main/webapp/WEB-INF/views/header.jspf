@@ -1,0 +1,30 @@
+<header class="app-topbar" role="banner">
+    <div class="topbar-brand">
+        <a class="brand-link"
+           href="${pageContext.request.contextPath}${not empty sessionScope.userId ? '/project/dashboard' : '/login'}"
+           aria-label="CrowdFunding home">
+            <span class="brand-logo" aria-hidden="true">CF</span>
+            <span class="brand-name">CrowdFunding V4</span>
+        </a>
+    </div>
+
+   
+
+    <div class="topbar-actions">
+        <c:choose>
+            <c:when test="${not empty sessionScope.userId}">
+                <form method="post" action="${pageContext.request.contextPath}/logout" class="topbar-logout-form">
+                    <c:if test="${not empty csrfToken}">
+                        <input type="hidden" name="csrfToken" value="${csrfToken}" />
+                    </c:if>
+                    <button type="submit" class="topbar-button">Logout</button>
+                </form>
+            </c:when>
+            <c:otherwise>
+                <a class="topbar-button secondary" href="${pageContext.request.contextPath}/login">Login</a>
+                <a class="topbar-button" href="${pageContext.request.contextPath}/register">Sign up</a>
+            </c:otherwise>
+        </c:choose>
+    </div>
+</header>
+

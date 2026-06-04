@@ -1,0 +1,222 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8fbff;
+    margin: 0;
+    color: #1f2937;
+    font-size: 17px;
+}
+
+.reclamation-container {
+    max-width: 1140px;
+    margin: 42px auto;
+    padding: 0 16px;
+}
+
+.reclamation-card {
+    background: #ffffff;
+    border-radius: 18px;
+    border: 1px solid #e3ebf8;
+    padding: 32px;
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.subtitle {
+    margin: 8px 0 0;
+    color: #64748b;
+}
+
+.form-section {
+    border: 1px solid #dbe7fa;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+}
+
+.form-section legend {
+    padding: 0 8px;
+    font-weight: 700;
+}
+
+.grid {
+    display: grid;
+    gap: 16px;
+}
+
+.grid.two-col {
+    grid-template-columns: 1fr 1fr;
+}
+
+.row {
+    margin-bottom: 14px;
+}
+
+label {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+button[type="submit"],
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: #2563eb;
+    color: #ffffff;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 0;
+    width: 200px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    white-space: nowrap;
+}
+
+button[type="submit"]:hover,
+.button:hover {
+    background: #1d4ed8;
+}
+
+.button.secondary {
+    background: #e2e8f0;
+    color: #1f2937;
+}
+
+.button.secondary:hover {
+    background: #cbd5e1;
+}
+
+
+.success {
+    color: #0f766e;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.error {
+    color: #b00020;
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+}
+
+ul {
+    margin-top: 6px;
+    margin-bottom: 0;
+}
+
+.history {
+    margin-top: 26px;
+}
+
+.history h2 {
+    margin-top: 0;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 780px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #edf2fa;
+    vertical-align: top;
+}
+
+th {
+    background: #f7faff;
+    font-weight: 700;
+}
+
+.status {
+    display: inline-block;
+    font-weight: 700;
+    color: #1d4ed8;
+}
+
+.pending {
+    color: #64748b;
+    font-style: italic;
+}
+
+.empty {
+    color: #64748b;
+}
+
+@media (max-width: 860px) {
+    .reclamation-container {
+        margin: 20px auto;
+    }
+
+    .reclamation-card {
+        padding: 22px;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .grid.two-col {
+        grid-template-columns: 1fr;
+    }
+}
